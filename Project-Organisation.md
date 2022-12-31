@@ -40,16 +40,63 @@ Some general notes on IRC
 ### Config
 - `UWCS_discord_bridge_bot_id` is the ID of the IRC bridging bot
 
-- cogs.database
-- cogs.parallelism
-- cogs.channel_checker
-- cogs.commands.admin
-- cogs.commands.blacklist
-- cogs.commands.counting
-- cogs.commands.date
+
+## Database
+Creates user objects in database and dispatches Karma checks on message.
+
+### Functionality
+- Originally logged messages and edits as well, perhaps refactor into main karma file now.
+
+## Channel Checker
+Checks if channel order has been changed by accident. Sends a warning message on change.
+
+### Functionality
+- Polls for changes on intervals and checks the diff of the order. 
+- Sends a message to an exec channel with a warning
+- This is one thing that Discord doesn't have an audit log entry or perms for
+
+### Configuration
+- `UWCS_exec_spam_channel_id` sets the channel to send the warning message to
+- `channel_check_interval` sets the period of the checking - keep somewhat large so multiple purposeful changes are limited to one message.
+
+## Parallelism
+Thread pool manager used for `!roll` and (used to be) others
+
+## Announce
+Allows exec to make scheduled announcements. Will post through a webhook if possible.
+
+### Functionality
+- Mostly ripped off from the existing Reminder system and Minesoc's announcements
+- Getting the announcement content is a bit of a mess, since we need to allow multi-line announcements
+  - Slash commands don't do multiple lines, so use a pop-up as a backup case for these. Prefers message content or replying to a message with the command.
+- Has some Markdown like formatting - if the correct fonts are included, it will render titles as images with the font
+- It also handles splitting it into multiple messages and inserting images with a line starting with `IMG <link>`
+
+### Configuration
+- `announcement_search_interval` sets the interval for checking for announcement times passing
+- `announcement_impersonate` whether the bot should post through a Webhook and appear like the original author
+
+## Counting
+Everyone's favourite counting game
+
+### Functionality
+- Records runs and highest numbers reached by user
+
+## Date
+Fetches the date and time in Discord timestamp formats
+
+### Functionality
+- Day of the week, date, time, time until (and more through `!timestamps`)
+- Discord has various options for rendering a timestamp (see https://hammertime.cyou/en-GB), this gives easy access to them.
+
+## Event Sync
+
+
 - cogs.commands.event_sync
 - cogs.commands.flip
 - cogs.commands.karma
+- cogs.commands.admin
+- cogs.commands.blacklist
 - cogs.commands.lcalc
 - cogs.commands.misc
 - cogs.commands.quotes
