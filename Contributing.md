@@ -1,19 +1,3 @@
-## Installation
-
-1. Create a new virtual environment `python -m venv venv`.
-2. Activate the virtual environment
-   - On Linux and macOS: `source venv/bin/activate`.
-   - On Windows: `.\venv\Scripts\activate`
-4. Install dependencies `pip install -r requirements.txt`
-5. Copy `config.example.yaml` to `config.yaml` and configure the fields.
-6. Copy `alembic.example.ini` to `alembic.ini`.
-7. Set up the database by running migrations with `alembic upgrade head`.
-   - In production, Postgres is recommended instead of SQLite.
-8. On the [Discord Developer Portal](https://discord.com/developers/), create your bot and give it member and message content intents.
-9. Run `python apollo.py`.
-
-## Contributor Notes
-
 * TODO Update
 
 * When writing anything that needs to reply to a specific username, please do `from utils import get_name_string` and get the display string using this function, with the discord `Message` object as the argument (e.g. `display_name = get_name_string(ctx.message)`).
