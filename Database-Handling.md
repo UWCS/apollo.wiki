@@ -14,6 +14,13 @@ db_session.query(Announcement)
 
 You can create a migration by running `alembic revision -m "<summary>"` which creates the template file. You can let Alembic autogenerate the migration with `alembic revision --autogenerate -m "<summary>"`. This is usually good enough, but check it carefully, making sure it drops enums and constraints as well as tables.
 
+## Creating a Migration
+  1. Create your model in `/models`
+  2. Import it from `/models/__init__.py` (so Alembic knows it exists)
+  3. Run `alembic revision --autogenerate -m "<summary>"`
+  4. Check the newly created upgrade and downgrade is correct
+  5. Upgrade your database with `alembic upgrade head`
+
 ## SQLite
 Due to differences between SQLite and Postgres, we recommend you use Postgres for development, as that is what we use once deployed. SQLAlchemy and Alembic do a fairly good job of being agnostic between drivers, but they certainly aren't perfect.
 
