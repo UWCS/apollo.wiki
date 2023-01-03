@@ -1,4 +1,3 @@
-# Database Handling
 We use SQLAlchemy for queries and Alembic for migration management. We use SQLAlchemy to write DB queries and it links objects and the data stored in the DB tables. If you are unfamiliar, SQLAlchemy queries are fairly directly comparable to SQL, and result in Python objects that are a whole lot easier to work with:
 
 ```python
