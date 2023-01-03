@@ -1,3 +1,5 @@
+> There are currently some problems with the database schema, so downgrading may not work perfectly. These shall be fixed soon.
+
 We use SQLAlchemy for queries and Alembic for migration management. We use SQLAlchemy to write DB queries and it links objects and the data stored in the DB tables. If you are unfamiliar, SQLAlchemy queries are fairly directly comparable to SQL, and result in Python objects that are a whole lot easier to work with:
 
 ```python
@@ -12,11 +14,14 @@ db_session.query(Announcement)
 
 You can create a migration by running `alembic revision -m "<summary>"` which creates the template file. You can let Alembic autogenerate the migration with `alembic revision --autogenerate -m "<summary>"`. This is usually good enough, but check it carefully, making sure it drops enums and constraints as well as tables.
 
-When using SQLite instead of Postgres, tables cannot be directly altered to remove a column or a constraint (e.g. foriegn key), so a new table must be created, data copied and edited across, and the old one replaced. Thankfully, Alembic can handle this for us, with a batch operation:
+## SQLite
+Due to differences between SQLite and Postgres, we recommend you use Postgres for development, as that is what we use once deployed. SQLAlchemy and Alembic do a fairly good job of being agnostic between drivers, but they certainly aren't perfect.
+
+The major example of this is altering tables, tables cannot be directly altered to remove a column or a constraint (e.g. foriegn key), so a new table must be created, data copied and edited across, and the old one replaced. Thankfully, Alembic can handle this for us, with a batch operation:
 
 ```python
 with op.batch_alter_table("<table>") as bop:
     bop.drop_column("<column>")
 ```
 
-There are currently some problems with the database schema, so downgrading may not work perfectly. These shall be worked on soon.
+Note: batch operations automatically become normal alter commands instead of copy and move on drivers that support alter, such as Postgres.
