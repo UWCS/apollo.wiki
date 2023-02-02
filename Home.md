@@ -1,6 +1,8 @@
 Apollo is a [Discord](https://discordapp.com/) bot for the [University of Warwick Computing Society](https://uwcs.co.uk).
 It is designed to augment our Discord server with a few of the user services available on our website.
 
+# See [Tech Team wiki for more info](https://techteam.uwcs.co.uk/en/apps/apollo)
+
 ## Installation
 
 ### Dependencies
